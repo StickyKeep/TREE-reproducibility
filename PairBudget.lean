@@ -74,7 +74,7 @@ private theorem headsCost (J : Nat) (P : Patterns) (t : Point 2) (z : StandardTr
     (fun i => (z i).nodes.length+edge J) (by
       intro x _
       rw [entry,itemSize (tagRange _ _ fit _)]
-      dsimp; unfold edge; omega)
+      unfold edge; omega)
   unfold top labels
   rw [items,triSize,fixed,itemSize small,one]
   unfold edge at *; omega

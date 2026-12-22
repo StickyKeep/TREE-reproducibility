@@ -82,7 +82,8 @@ theorem encoding_count (x : Exps 4) (h : degree x=d) :
   rw [ends_count,initial_count]; simp only [encode]
   have e2 : x 3 + 1 + x 2 = 1 ↔ x 3 = 0 ∧ x 2 = 0 := by omega
   have e3 : x 3 + 1 + x 2 + 1 + x 1 = 2 ↔ x 3 = 0 ∧ x 2 = 0 ∧ x 1 = 0 := by omega
-  simp only [e2, e3, Nat.add_assoc]
+  simp only [e2, e3]
+  simp only [Nat.add_assoc]
 
 #print axioms encoding_count
 end BarShadow

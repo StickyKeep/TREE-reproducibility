@@ -34,7 +34,7 @@ private theorem subNative {u v : List Nat} (h : u.Sublist v) : CombFrontier.nati
     cases u with
     | nil => rfl
     | cons a u => simp [CombFrontier.native,ih]
-  | cons₂ b _ ih => simp [CombFrontier.native,ih]
+  | cons_cons b _ ih => simp [CombFrontier.native,ih]
 
 private abbrev ones (n : Nat) := List.replicate n 1
 

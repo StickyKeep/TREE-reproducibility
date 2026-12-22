@@ -155,7 +155,7 @@ private theorem subNative {u v : List Nat} (h : u.Sublist v) : CombFrontier.nati
   | @cons u v b _ ih => cases u with
     | nil => rfl
     | cons a u => simp [CombFrontier.native,ih]
-  | cons₂ _ _ ih => simp [CombFrontier.native,ih]
+  | cons_cons _ _ ih => simp [CombFrontier.native,ih]
 
 theorem subRuns {s t : Word} (h : NativeWQO.Sub (·≤·) (coords s) (coords t)) : E (tree s) (tree t) := by
   have mono {x y : List Nat} (m : NativeWQO.Sub (·≤·) x y) : (CombReplay.suffix x).Sublist (CombReplay.suffix y) := by
@@ -165,7 +165,7 @@ theorem subRuns {s t : Word} (h : NativeWQO.Sub (·≤·) (coords s) (coords t))
       apply List.Sublist.cons
       exact List.sublist_append_of_sublist_right ih
     | take le h ih =>
-      apply List.Sublist.cons₂
+      apply List.Sublist.cons_cons
       exact ((List.replicate_sublist_replicate 1).mpr le).append ih
   apply (native ..).mpr
   have k := subNative (mono h)

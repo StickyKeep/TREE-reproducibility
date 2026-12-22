@@ -33,7 +33,7 @@ private theorem indices (i : V star) : i=0 ∨ i=1 ∨ i=2 ∨ i=3 := by
   exact Or.inr (Or.inr (Or.inr (Fin.ext (by change i.val=3; omega))))
 
 private theorem starMeet (i j : V star) : star.meet i j=if i=j then i else (0 : Fin 4) := by
-  apply addressInj (marker 3 1); rw [show star.meet i j=(real (marker 3 1)).meet i j from rfl,addressMeet]
+  apply addressInj (marker 3 1); erw [show star.meet i j=(real (marker 3 1)).meet i j from rfl,addressMeet]
   rcases indices i with rfl|rfl|rfl|rfl <;> rcases indices j with rfl|rfl|rfl|rfl <;> rfl
 
 private theorem starFrom (t : TreePoint) (r : V t.tree) (under : Anc t.tree t.root r)
@@ -54,10 +54,10 @@ private theorem starFrom (t : TreePoint) (r : V t.tree) (under : Anc t.tree t.ro
     refine Fin.cases ?_ (fun i => ?_) x <;> refine Fin.cases ?_ (fun j => ?_) y
     · exact (t.tree.idem _).symm
     · exact (anc _).symm
-    · rw [if_neg (Fin.succ_ne_zero i),t.tree.comm]; exact (anc i).symm
+    · erw [if_neg (Fin.succ_ne_zero i),t.tree.comm]; exact (anc i).symm
     · by_cases eq : i=j
-      · subst j; simp only [if_pos,t.tree.idem]
-      · rw [if_neg (fun h => eq (Fin.succ_inj.mp h))]
+      · subst j; erw [if_pos (rfl : i.succ = i.succ), t.tree.idem]
+      · erw [if_neg (fun h => eq (Fin.succ_inj.mp h))]
         exact (splitMeet (kids i).property (kids j).property (refl _) (refl _)
           (fun h => eq (inj _ _ (Subtype.ext h)))).symm
 
@@ -67,7 +67,7 @@ private theorem starForces (t : TreePoint) (e : MapBelow (top star) t) : ¬IsBin
   let at_ : TreePoint := ⟨t.tree,e.f z⟩
   have all (x : V star) : Anc star (top star).root x := NativeAddresses.above star x
   have src (i : Fin 3) : Anc star z i.succ := by
-    change star.meet z i.succ=z; rw [starMeet]; rfl
+    change star.meet z i.succ=z; erw [starMeet]; rfl
   have reach (i : Fin 3) : ∃ b : Branch at_, Anc t.tree b.val (e.f i.succ) := by
     have le := mapsAnc e (all z) (src i)
     have ne : e.f z≠e.f i.succ := fun eq => Fin.succ_ne_zero i ((e.inj (all _) (all _) eq).symm)
@@ -78,8 +78,8 @@ private theorem starForces (t : TreePoint) (e : MapBelow (top star) t) : ¬IsBin
     apply Classical.byContradiction; intro diff
     have under := glb (good i) (show Anc t.tree (b i).val (e.f j.succ) by rw [eq]; exact good j)
     have inf := e.inf (all i.succ) (all j.succ)
-    rw [starMeet,if_neg (fun h => diff (Fin.succ_inj.mp h))] at inf
-    rw [←inf] at under
+    erw [starMeet,if_neg (fun h => diff (Fin.succ_inj.mp h))] at inf
+    erw [←inf] at under
     exact (b i).property.2.1 (anti (b i).property.1 under)
   have count := finiteInjection (fun i => index at_ (b i)) (fun i j eq => distinct i j (indexInj' eq))
   have cap : (branches at_).length≤2 := bin _ (e.region (all z))
