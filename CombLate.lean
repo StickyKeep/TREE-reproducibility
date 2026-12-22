@@ -187,7 +187,7 @@ theorem tagRoom {cut s : Word} {u j : Nat} (ids : List Nat) (site : Site cut j s
     cases eq : CombChart.tag j s with
     | sheet i a b =>
       have present := mem i (by simp [selected,zz,eq])
-      have := List.idxOf_lt_length present
+      have := List.idxOf_lt_length_of_mem present
       change j+1+ids.idxOf i<j+1+ids.length; omega
     | line i r =>
       have b := CombChart.tagRoom (j:=j) width; rw [eq] at b

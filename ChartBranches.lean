@@ -90,7 +90,7 @@ theorem richBound {cut : TreeResearch.Tree 1} {Q : Mono} (inIdeal : Ideal Q cut)
   let armBack (j : Branch (top (real (uniform Q n)))) :
       Below (pointAt (top (real (uniform Q n))) j) (top (real Q)) := by
     have map := (NativeGraft.childMaps 0 (fun _ : Fin n => Q) (NativeGraft.unchild j)).2
-    rw [NativeGraft.childUnchild] at map; exact map
+    erw [NativeGraft.childUnchild] at map; exact map
   apply survives
   rcases (nativeMatchOrDive ..).mp orig with ⟨_,g,_,sub⟩|⟨j,d⟩
   · let ix (i : Branch (top cut)) : Fin ls.length :=

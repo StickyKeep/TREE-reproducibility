@@ -230,7 +230,7 @@ theorem tagRoom {s j v} {xs : List Token} (size : OneFork.weight s≤j) (avoid :
   | inside z =>
     obtain ⟨i,r,eq⟩ := inLine s z
     have h := inRange size avoid
-    simpa only [token,eq,room] using (eq ▸ h : NativeSheets.Within 0 (j+1) (.line i r))
+    simpa only [token,eq,room,NativeSheets.Within] using (eq ▸ h : NativeSheets.Within 0 (j+1) (.line i r))
   | outside t =>
     simp only [token] at *; split at mem <;> rename_i eq
     · obtain ⟨rfl,a,b,c⟩ := pointSpec eq
@@ -287,7 +287,7 @@ theorem coverBound {t j : Nat} {xs : List Token} (play : Legal rel rank t xs)
     cases x with
     | point => contradiction
     | inside i r => change i<j+1+ls.length; change i<j+1 at cx; omega
-    | outside l r => change j+1+ls.idxOf l<j+1+ls.length; have b := List.idxOf_lt_length (l:=ls) cx; omega)
+    | outside l r => change j+1+ls.idxOf l<j+1+ls.length; have b := List.idxOf_lt_length_of_mem (l:=ls) (a:=l) cx; omega)
   simp only [List.length_map] at endTime
   have grow := Nat.mul_le_mul_right (2^(j+1+ls.length)) (show t+ps.length+1≤t+1+(j+1)^3 by
     change ps.length≤_ at pointCount; omega)

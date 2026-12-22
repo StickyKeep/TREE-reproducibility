@@ -98,7 +98,7 @@ theorem phase (n d e : Nat) (large : 2≤d) : ∃ xs : List (TreeResearch.Tree 1
     | nil => trivial
     | cons v zs ih =>
       have fit : 1+v.1+v.2≤t+1 := ok.1
-      refine ⟨?_,?_,by simpa only [Nat.add_assoc] using ih (t+1) ok.2.2⟩
+      refine ⟨?_,?_,by simpa only [TreeLegal,Nat.add_assoc] using ih (t+1) ok.2.2⟩
       · change (MarkerRank.stem n (fan d v)).nodes.length≤_
         rw [MarkerRank.stemSize,fanCost]; omega
       · intro S hs emb
