@@ -46,7 +46,7 @@ theorem countReserve (pre : List (Tree 1)) (j : Nat) (xs : List Triple) (nd : xs
   let less (x y : Triple) := decide (degree y≤degree x)
   let ys := xs.mergeSort less
   have perm : ys.Perm xs := List.mergeSort_perm ..
-  have sorted := List.sorted_mergeSort (le:=less) (fun _ _ _ u v => by simpa [less] using Nat.le_trans (of_decide_eq_true v) (of_decide_eq_true u))
+  have sorted := List.pairwise_mergeSort (le:=less) (fun _ _ _ u v => by simpa [less] using Nat.le_trans (of_decide_eq_true v) (of_decide_eq_true u))
     (fun x y => by simp [less]; omega) xs
   have seq := fromSorted (j:=j) (xs:=ys) (fun x h => fit _ (perm.mem_iff.mp h)) (perm.nodup_iff.mpr nd)
     (List.Pairwise.imp (fun h => of_decide_eq_true h) sorted)
@@ -102,11 +102,12 @@ theorem eligibleNodup {j : Nat} (big : 4096≤j) (ls : List Line) (nd : ls.Nodup
     refine ⟨?_,ih nod rest,?_⟩
     · apply List.pairwise_iff_getElem.mpr
       intro a b ha hb lt e
-      change ((List.range 16).map _)[a]=((List.range 16).map _)[b] at e
+      have item (i : Nat) (h : i < (batch j l).length) :
+          (batch j l)[i] = compress j l i := by simp [batch]
       have ib : a<16 := by simpa [batch] using ha
       have kb : b<16 := by simpa [batch] using hb
-      simp only [List.getElem_map,List.getElem_range] at e
-      exact Nat.ne_of_lt lt (compressInj big la lb la lb ib kb e).2
+      have same := (item a ha).symm.trans (e.trans (item b hb))
+      exact Nat.ne_of_lt lt (compressInj big la lb la lb ib kb same).2
     · intro x hx y hy eq
       obtain ⟨i,it,xi⟩ := batchMem.mp hx
       obtain ⟨m,hm,hy⟩ := List.mem_flatMap.mp hy

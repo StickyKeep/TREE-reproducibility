@@ -118,7 +118,7 @@ theorem consume {n : ℕ} {s : Triple} {F : Family 4} {y : Quad} {ys : List Quad
     · exact hom x hx
   refine ⟨?_,FourLex.upper_min G _ hG (segment_top n s) ?_,?_⟩
   · intro x hx; obtain ⟨z,hz,i,rfl⟩ := mem_upper.mp hx; rw [bump_degree,hG _ hz]
-  · rw [card_segment hs]; dsimp [G]; rw [card_insert_of_not_mem fresh]; omega
+  · rw [card_segment hs]; dsimp [G]; rw [card_insert_of_notMem fresh]; omega
   · intro f hf z hz le
     obtain ⟨x,hx,i,rfl⟩ := mem_upper.mp hf
     have divides : ∀ j, x j≤ofQuad z j := by
@@ -137,7 +137,7 @@ theorem end_shadow (n : ℕ) : upper (segment n (0,0,0))=shell (n+1) := by
 
 theorem start_before (d : ℕ) : before d (d,0,0)=∅ := by
   classical
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  apply Finset.eq_empty_iff_forall_notMem.mpr
   intro z hz
   obtain ⟨hn,hm⟩ := mem_erase.mp hz
   obtain ⟨dz,lex⟩ := mem_segment.mp hm

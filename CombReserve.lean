@@ -48,7 +48,7 @@ theorem count (pre : List (Tree 1)) (j : Nat) (us : List Word) (uniq : us.Nodup)
     us.length≤peak j (Pool pre) := by
   let vs := us.mergeSort ge
   have perm : vs.Perm us := List.mergeSort_perm ..
-  have sorted := List.sorted_mergeSort (le:=ge)
+  have sorted := List.pairwise_mergeSort (le:=ge)
     (fun a b c x y => by simp [ge] at *; omega) (fun a b => by simp [ge]; omega) us
   have build {ts : List Word} (nd : ts.Nodup) (ord : ts.Pairwise (fun a b => ge a b=true))
       (small : ∀ x∈ts, weight x≤j) : TreeLegal j (ts.map tree) := by
