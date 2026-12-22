@@ -35,11 +35,11 @@ theorem erase_initial_injective {s t : Finset (Fin n)} {i j : Fin n}
   have notLt : ¬i<j := by
     intro lt
     have h : i∈t.erase j := mem_erase.mpr ⟨lt.ne,all' i lt⟩
-    rw [←e] at h; exact not_mem_erase _ _ h
+    rw [←e] at h; exact (mem_erase.mp h).1 rfl
   have notGt : ¬j<i := by
     intro lt
     have h : j∈s.erase i := mem_erase.mpr ⟨lt.ne,all j lt⟩
-    rw [e] at h; exact not_mem_erase _ _ h
+    rw [e] at h; exact (mem_erase.mp h).1 rfl
   have ij := le_antisymm (le_of_not_gt notGt) (le_of_not_gt notLt)
   subst j
   exact ⟨rfl,(insert_erase is).symm.trans ((congrArg (insert i) e).trans (insert_erase jt))⟩
@@ -49,11 +49,11 @@ theorem erase_initial_surjective {F : Family n} (shift : Shifted F) {u : Finset 
   classical
   obtain ⟨t,ht,j,jt,rfl⟩ := mem_shadow_iff.mp hu
   let u := t.erase j
-  have missing : (univ \ u).Nonempty := ⟨j,mem_sdiff.mpr ⟨mem_univ _,not_mem_erase _ _⟩⟩
+  have missing : (univ \ u).Nonempty := ⟨j,mem_sdiff.mpr ⟨mem_univ _,(fun h => (mem_erase.mp h).1 rfl)⟩⟩
   let i := (univ \ u).min' missing
   have im : i∉u := (mem_sdiff.mp (min'_mem _ missing)).2
   have low {a} (h : a∉u) : i≤a := min'_le _ _ (mem_sdiff.mpr ⟨mem_univ _,h⟩)
-  have ij : i≤j := low (not_mem_erase _ _)
+  have ij : i≤j := low ((fun h => (mem_erase.mp h).1 rfl))
   have S : insert i u ∈ F := by
     rcases ij.eq_or_lt with eq|lt
     · simpa [eq,u,insert_erase jt] using ht

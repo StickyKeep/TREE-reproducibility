@@ -52,7 +52,7 @@ private theorem strictCount {α : Type} (P Q : α → Bool) (l : List α)
         simp only [List.filter_cons]
         cases px : P x <;> cases qx : Q x <;> simp_all <;> omega
 
-noncomputable def depth (t : Tree q) (a : V t) := by
+noncomputable def depth (t : Tree q) (a : V t) : Nat := by
   classical exact ((List.finRange t.n).filter (fun x => decide (Anc t x a))).length
 
 theorem depthStrict (ab : Anc t a b) (ne : a≠b) : depth t a<depth t b := by

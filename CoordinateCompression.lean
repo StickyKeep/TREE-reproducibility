@@ -48,7 +48,7 @@ theorem slots_congr (F : Family k) {x y : Exps k} (same : key i j x=key i j y) :
 def rank (S : Finset ℕ) (t : ℕ) := (S.filter (·<t)).card
 
 theorem rank_le (S : Finset ℕ) (t : ℕ) : rank S t≤t := by
-  simpa using card_le_card (show S.filter (·<t) ⊆ range t from
+  simpa [rank] using card_le_card (show S.filter (·<t) ⊆ range t from
     fun _ h => mem_range.mpr (mem_filter.mp h).2)
 
 theorem rank_strict {S : Finset ℕ} {a b : ℕ} (inS : a∈S) (lt : a<b) : rank S a<rank S b := by

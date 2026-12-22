@@ -55,14 +55,14 @@ theorem numberSpec (T : Tree q) (a : Address) (h : a∈T.nodes) : address T (num
 
 theorem addressInj (T : Tree q) {i j : Fin T.nodes.length} (e : address T i=address T j) : i=j := by
   apply Fin.ext
-  apply List.getElem?_inj i.isLt T.distinct
+  apply (List.Nodup.getElem?_inj i.isLt T.distinct).mp
   rw [List.getElem?_eq_getElem i.isLt,List.getElem?_eq_getElem j.isLt]
   exact congrArg some e
 
-private theorem meetMem (T : Tree q) (a b : Fin T.nodes.length) : meet (address T a) (address T b) ∈ T.nodes := by
+theorem meetMem (T : Tree q) (a b : Fin T.nodes.length) : meet (address T a) (address T b) ∈ T.nodes := by
   exact meetAt (T:=T) (p:=[]) (address T b) (addressMem T a)
 
-noncomputable def real (T : Tree q) : TreeResearch.Tree q where
+noncomputable abbrev real (T : Tree q) : TreeResearch.Tree q where
   n := T.nodes.length
   nonempty := List.length_pos_of_mem T.root
   colour i := T.colour (address T i)

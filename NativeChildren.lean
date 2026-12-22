@@ -20,7 +20,7 @@ theorem finiteInjection {m n : Nat} (f : Fin m → Fin n) (inj : ∀ i j, f i=f 
 
 theorem getInj {xs : List α} (nd : xs.Nodup) {i j : Fin xs.length} (eq : xs.get i=xs.get j) : i=j := by
   apply Fin.ext
-  apply List.getElem?_inj i.isLt nd
+  apply (List.Nodup.getElem?_inj i.isLt nd).mp
   rw [List.getElem?_eq_getElem i.isLt,List.getElem?_eq_getElem j.isLt]
   exact congrArg some eq
 

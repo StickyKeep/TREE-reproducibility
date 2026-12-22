@@ -31,8 +31,8 @@ theorem seed (k : Nat) : 8*(k+128)*(k+128+1)≤2^(k+128) := by
       calc
         _ ≤ (8*(d+1))*(2*d) := Nat.mul_le_mul_left _ (by omega)
         _ = _ := by ac_rfl
-    rw [Nat.pow_succ]
-    omega
+    rw [Nat.pow_succ, Nat.mul_comm (2^d) 2]
+    exact Nat.le_trans this (Nat.mul_le_mul_left 2 ih)
 
 /-- Conjugating an interval clock x ↦ 2^(A*x) by x ↦ A*x+A costs one
     ordinary tower level. Here A=8B, so 2A≤2^A holds. -/
