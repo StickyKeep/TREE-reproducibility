@@ -34,7 +34,7 @@ theorem rootAddress (T : Tree q) : address T (top (real T)).root=[] := by
   rw [show address T named=[] from numberSpec ..] at h
   simpa using h
 
-private theorem shortPrefix {s : Address} {x : Nat} (h : s <+: [x]) : s=[] ∨ s=[x] := by
+theorem shortPrefix {s : Address} {x : Nat} (h : s <+: [x]) : s=[] ∨ s=[x] := by
   rcases h with ⟨u,eq⟩
   cases s with
   | nil => exact Or.inl rfl

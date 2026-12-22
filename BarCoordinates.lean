@@ -8,7 +8,6 @@ public import Mathlib.Data.Finset.Sort
 
 namespace BarCoordinates
 open Finset MonomialShadow LexDegree
-open Finset.Colex (toColex)
 attribute [-instance] instDecidableEqFin
 
 @[ext] structure Bars (d : ℕ) where

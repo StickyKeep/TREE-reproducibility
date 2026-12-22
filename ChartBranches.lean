@@ -66,7 +66,7 @@ theorem bigObstruction (p : TreePoint) (big : 3≤mass p) :
       simp [l,inner] at split; omega
     | cons k more => left; apply cherryIn; simp [multi,l]
 
-noncomputable def rich (Q : Mono) (p : TreePoint) := by
+noncomputable def rich (Q : Mono) (p : TreePoint) : List (Branch p) := by
   classical exact (branches p).filter (fun i => decide (Below (top (real Q)) (pointAt p i)))
 
 theorem richMem (Q : Mono) (p : TreePoint) (i : Branch p) :

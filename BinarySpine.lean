@@ -17,9 +17,9 @@ def Frame (n : Next) (s t : TreePoint) :=
   ∃ g : Side n s → Side n t, (∀ i j, g i=g j → i=j) ∧
     ∀ i, Below (pointAt s i.val) (pointAt t (g i).val)
 
-private noncomputable def room (p : TreePoint) := p.tree.n-depth p.tree p.root
+noncomputable def room (p : TreePoint) := p.tree.n-depth p.tree p.root
 
-private theorem short (p : TreePoint) (i : Branch p) : room (pointAt p i)<room p := by
+theorem short (p : TreePoint) (i : Branch p) : room (pointAt p i)<room p := by
   have lt := depthStrict i.property.1 i.property.2.1
   have ub := depthBound i.val
   dsimp [pointAt,room]; omega

@@ -13,11 +13,11 @@ def childAddresses (kids : Fin d → Tree q) :=
 private theorem inRange (i : Fin d) : i∈List.finRange d := by
   rw [List.finRange,List.mem_ofFn]; exact ⟨i,rfl⟩
 
-private theorem inArms (kids : Fin d → Tree q) (a : Address) :
+theorem inArms (kids : Fin d → Tree q) (a : Address) :
     a∈childAddresses kids ↔ ∃ i : Fin d, ∃ u∈(kids i).nodes, i.val::u=a := by
   simp [childAddresses,List.mem_flatMap,List.mem_map,inRange]
 
-private theorem forestDistinct (kids : Fin d → Tree q) : (childAddresses kids).Nodup := by
+theorem forestDistinct (kids : Fin d → Tree q) : (childAddresses kids).Nodup := by
   apply List.pairwise_flatMap.mpr
   constructor
   · intro i _

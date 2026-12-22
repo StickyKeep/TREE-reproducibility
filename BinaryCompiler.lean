@@ -103,7 +103,7 @@ private theorem frameRank {p t : TreePoint} (rec : Children H p) (b : IsBinary p
   obtain ⟨i,mem,rfl⟩ := List.mem_map.mp hx
   exact tokenRank rec (missingSide b no i mem)
 
-private theorem reflection {p s t : TreePoint} (rec : Children H p) (b : IsBinary p)
+theorem reflection {p s t : TreePoint} (rec : Children H p) (b : IsBinary p)
     (a : ¬Below p s) (c : ¬Below p t) (emb : Enters (assembled rec s) (assembled rec t)) : Below s t := by
   apply recover (next p)
   have matching := listReflect (marker 2 (level p+3)) _ _ (by
@@ -112,13 +112,13 @@ private theorem reflection {p s t : TreePoint} (rec : Children H p) (b : IsBinar
   exact strengthen (pullSub _ matching) (fun x hx y hy e =>
     frameReflect rec b (spineAvoid _ _ _ a _ hx) (spineAvoid _ _ _ c _ hy) e)
 
-private theorem rank {p t : TreePoint} (rec : Children H p) (b : IsBinary p) (no : ¬Below p t) :
+theorem rank {p t : TreePoint} (rec : Children H p) (b : IsBinary p) (no : ¬Below p t) :
     ¬Enters (marker 2 (level p+4)) (assembled rec t) := by
   apply BinaryTags.outerAvoid; intro x hx
   obtain ⟨y,mem,rfl⟩ := List.mem_map.mp hx
   exact frameRank rec b (spineAvoid _ _ _ no y mem)
 
-private theorem binary {p t : TreePoint} (rec : Children H p) (b : IsBinary p) (no : ¬Below p t) :
+theorem binary {p t : TreePoint} (rec : Children H p) (b : IsBinary p) (no : ¬Below p t) :
     BinaryCode (assembled rec t) := by
   apply BinaryBudget.binaryList (binaryMarker _); intro x hx
   obtain ⟨z,mem,rfl⟩ := List.mem_map.mp hx
@@ -142,7 +142,7 @@ private theorem frameCost {p t : TreePoint} (rec : Children H p) (b : IsBinary p
     (fun i => mass (pointAt t i)) (unit H) (fun i m => tokenCost rec b limit (missingSide b no i m))
   exact Nat.le_trans localBudget (Nat.add_le_add_right (boundedMarker limit (by omega)) _)
 
-private theorem estimate {p : TreePoint} (rec : Children H p) (b : IsBinary p)
+theorem estimate {p : TreePoint} (rec : Children H p) (b : IsBinary p)
     (limit : mass p≤H) (t : TreePoint) (no : ¬Below p t) :
     (assembled rec t).nodes.length+edge H≤unit H*mass t := by
   have fc := frameCost rec b limit no
@@ -168,7 +168,7 @@ private theorem estimate {p : TreePoint} (rec : Children H p) (b : IsBinary p)
 termination_by mass t
 decreasing_by exact smaller ..
 
-private noncomputable def assemble {p : TreePoint} (rec : Children H p) (b : IsBinary p)
+noncomputable def assemble {p : TreePoint} (rec : Children H p) (b : IsBinary p)
     (limit : mass p≤H) : Compilation H p where
   code := assembled rec
   branching t := by

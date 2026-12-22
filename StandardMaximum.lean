@@ -7,7 +7,7 @@ public import NativeKruskal
 namespace StandardTree
 open TreeResearch MinimalBad
 
-private def tables (alphabet : List α) : (n : Nat) → List (Fin n → α)
+def tables (alphabet : List α) : (n : Nat) → List (Fin n → α)
   | 0 => [fun x => x.elim0]
   | n+1 => alphabet.flatMap (fun head => (tables alphabet n).map (fun tail => Fin.cases head tail))
 
@@ -22,17 +22,17 @@ private theorem everyTable (alphabet : List α) (f : Fin n → α) (h : ∀ i, f
     refine ⟨f 0,h 0,List.mem_map.mpr ⟨fun i => f i.succ,ih _ (fun i => h i.succ),?_⟩⟩
     funext i; induction i using Fin.cases <;> rfl
 
-private def Laws (n : Nat) (m : Fin n → Fin n → Fin n) :=
+def Laws (n : Nat) (m : Fin n → Fin n → Fin n) :=
   0<n ∧ (∀ x, m x x=x) ∧ (∀ x y, m x y=m y x) ∧
   (∀ x y z, m (m x y) z=m x (m y z)) ∧
   ∀ x y z, m x z=x → m y z=y → m x y=x ∨ m y x=y
 
-private noncomputable def pack (n q : Nat) (c : Fin n → Fin q)
+noncomputable def pack (n q : Nat) (c : Fin n → Fin q)
     (m : Fin n → Fin n → Fin n) : Option (Tree q) := by
   classical
   exact if h : Laws n m then some ⟨n,h.1,c,m,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩ else none
 
-private noncomputable def level (q n : Nat) : List (Tree q) :=
+noncomputable def level (q n : Nat) : List (Tree q) :=
   (tables (List.finRange q) n).flatMap (fun c =>
     (tables (tables (List.finRange n) n) n).filterMap (pack n q c))
 

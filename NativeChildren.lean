@@ -86,7 +86,9 @@ theorem split (p : Point q) : mass p=1+((branches p).map (fun i => mass (pointAt
         ((sits (pointAt p j) x).mp hy)))
   have length := Nat.le_antisymm (count (verticesNodup p) (fun x hx => (allMem x).mpr hx))
     (count unique (fun x hx => (allMem x).mp hx))
-  simpa only [mass,all,sub,List.length_cons,List.length_flatMap,Nat.add_comm _ 1] using length
+  change (vertices p).length = (p.root :: (branches p).flatMap sub).length at length
+  rw [List.length_cons,List.length_flatMap,Nat.add_comm _ 1] at length
+  exact length
 
 theorem memberBound {k : Nat} {xs : List Nat} (h : k∈xs) : k≤xs.sum := by
   induction xs with

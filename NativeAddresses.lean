@@ -10,7 +10,7 @@ open StandardTree TreeResearch
 open NativeBranches (Address)
 abbrev Kids (T : Tree q) (r : V T) := Branch (Point.mk T r)
 
-private theorem shorter (i : Kids T r) : T.n-depth T i.val<T.n-depth T r := by
+theorem shorter (i : Kids T r) : T.n-depth T i.val<T.n-depth T r := by
   have lt : depth T r<depth T i.val := depthStrict i.property.1 i.property.2.1
   have ub : depth T i.val≤T.n := depthBound i.val
   omega
