@@ -8,10 +8,10 @@ A play over a palette of q colours consists of finite, nonempty, rooted, unorder
 
 The two targets in [Challenge.lean](Challenge.lean) are
 
-1. `FriedmanOrderBridge.existsUniqueLength` gives a unique attainable maximum length for every natural q, including zero. Its choice defines TREE(q).
+1. `FriedmanOrderBridge.existsUniqueLength` gives a unique attainable maximum length for every natural q, including zero. Its choice defines TREE(q). With zero colours the empty play is the only possibility.
 2. `ReviewCodex.strong` shows that for every natural n ≥ 3 there exists a natural w ≥ b(250) + 3 such that TREE(n) = 4 · b(w − 3) − 1, where b(0) = 2 and b(i + 1) = 2^b(i).
 
-This restricts the arithmetic of the maximum of a controlled bad sequence. For example, its successor must be a power of two despite the absence of arithmetic restrictions of this kind in the rules. The comparison covers the two targets above. It does not compute w, compare the paper's characterization of w, certify a decimal suffix, or settle priority. For context see the [question about primality](https://mathoverflow.net/questions/510733/primality-of-the-operatornametree-function).
+This restricts the arithmetic of the maximum of a controlled bad sequence. For example, its successor must be a power of two despite the absence of arithmetic restrictions of this kind in the rules. The comparison covers the two targets above. It does not compute w, compare the paper's characterization, uniqueness or strict growth of w, certify a decimal suffix, or settle priority. For context see the [question about primality](https://mathoverflow.net/questions/510733/primality-of-the-operatornametree-function).
 
 ## How to inspect the proof
 

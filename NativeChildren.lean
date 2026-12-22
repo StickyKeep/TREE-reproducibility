@@ -55,7 +55,7 @@ theorem verticesNodup (p : Point q) : (vertices p).Nodup :=
 theorem positive (p : Point q) : 0<mass p := List.length_pos_of_mem ((sits p _).mpr (refl _))
 
 theorem split (p : Point q) : mass p=1+((branches p).map (fun i => mass (pointAt p i))).sum := by
-  let sub (i : Branch p) := vertices (pointAt p i)
+  let sub (i : Branch p) : List (V p.tree) := vertices (pointAt p i)
   let all := p.root::(branches p).flatMap sub
   have allMem (x : V p.tree) : x∈all ↔ x∈vertices p := by
     rw [sits]
@@ -86,9 +86,10 @@ theorem split (p : Point q) : mass p=1+((branches p).map (fun i => mass (pointAt
         ((sits (pointAt p j) x).mp hy)))
   have length := Nat.le_antisymm (count (verticesNodup p) (fun x hx => (allMem x).mpr hx))
     (count unique (fun x hx => (allMem x).mp hx))
-  change (vertices p).length = (p.root :: (branches p).flatMap sub).length at length
-  rw [List.length_cons,List.length_flatMap,Nat.add_comm _ 1] at length
-  exact length
+  have hflat : ((branches p).flatMap sub).length = ((branches p).map (fun i => mass (pointAt p i))).sum :=
+    List.length_flatMap (l := branches p) (f := sub)
+  change mass p = ((branches p).flatMap sub).length + 1 at length
+  exact length.trans ((congrArg (fun n : Nat => n + 1) hflat).trans (Nat.add_comm _ 1))
 
 theorem memberBound {k : Nat} {xs : List Nat} (h : k∈xs) : k≤xs.sum := by
   induction xs with

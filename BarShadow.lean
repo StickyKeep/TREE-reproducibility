@@ -80,8 +80,9 @@ theorem ends_count (x : Exps 4) : (ends x).card=1+
 theorem encoding_count (x : Exps 4) (h : degree x=d) :
     (ends x).card=1+(initials (encode x h).set).card := by
   rw [ends_count,initial_count]; simp only [encode]
-  by_cases c3 : x 3=0 <;> by_cases c2 : x 2=0 <;> by_cases c1 : x 1=0 <;>
-    (repeat' split) <;> omega
+  have e2 : x 3 + 1 + x 2 = 1 ↔ x 3 = 0 ∧ x 2 = 0 := by omega
+  have e3 : x 3 + 1 + x 2 + 1 + x 1 = 2 ↔ x 3 = 0 ∧ x 2 = 0 ∧ x 1 = 0 := by omega
+  simp only [e2, e3, Nat.add_assoc]
 
 #print axioms encoding_count
 end BarShadow

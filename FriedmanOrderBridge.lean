@@ -121,7 +121,7 @@ theorem orderEmbedding (S T : TreeResearch.Tree q) :
   · rintro ⟨m⟩; refine ⟨⟨m.f,m.inj,m.label,?_⟩⟩
     intro x y z hz
     have eq := uniqueInf hz (givenInf S x y)
-    rw [eq,m.infimum]; exact givenInf ..
+    erw [eq,m.infimum x y]; exact givenInf T (m.f x) (m.f y)
 
 /-- Directly indexed, one-based budget and pairwise prohibition. -/
 def Indexed {α : Type} (w : α→Nat) (R : α→α→Prop) {n : Nat} (t : Nat) (trees : Fin n→α) :=

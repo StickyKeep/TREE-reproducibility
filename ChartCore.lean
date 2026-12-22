@@ -59,7 +59,7 @@ theorem replay {xs : List (Tree 1)} (labels : Tree 1 → Nat) (coords : Tree 1 �
     · have tail := ih (t:=t+1) good.2.2 (fun z hz => inRange z (List.mem_cons_of_mem x hz))
         (fun z hz => width z (List.mem_cons_of_mem x hz)) (fun z hz => cost z (List.mem_cons_of_mem x hz))
         (fun a ha b hb => chart a (List.mem_cons_of_mem x ha) b (List.mem_cons_of_mem x hb))
-      simpa [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm] using tail
+      simpa [TreeLegal,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm] using tail
 
 private theorem onto {n : Nat} (f : Fin n → Fin n) (inj : ∀ i j, f i=f j → i=j) (y : Fin n) :
     ∃ i, f i=y := by

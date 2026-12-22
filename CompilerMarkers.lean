@@ -30,7 +30,7 @@ theorem embSize {s t : Mono} (e : Enters s t) : s.nodes.length≤t.nodes.length 
   let v (i : Nat) := if h : i<s.nodes.length then (f.f ⟨i,h⟩).val else 0
   obtain ⟨i,j,ij,lim,eq⟩ := MinimalBad.pigeon t.nodes.length v (fun i hi => by
     have h : i<s.nodes.length := by omega
-    simp [v,h]; exact (f.f ⟨i,h⟩).isLt)
+    simp [v,h])
   have ib : i<s.nodes.length := by omega
   have jb : j<s.nodes.length := by omega
   simp only [v,dif_pos ib,dif_pos jb] at eq
