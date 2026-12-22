@@ -1,66 +1,22 @@
-# Reproducing the arithmetic claims about Friedman's TREE function
+# A power-tower identity for Friedman's finite-colour TREE function
 
-Geir Barstein · Companion guide to the two December 2026 Hexagon preprints, version 1
+[Geir Barstein, The Arithmetic Structure of Friedman's TREE Function, §1 and §9](https://hexagonmath.org/2612.03285v1) · [Earlier proof sources](https://tree-arithmetic-barstein.barstein.chatgpt.site/) · [Companion checks](https://github.com/StickyKeep/TREE-reproducibility/tree/main)
 
-The preprints propose a formula for the maximum length of a legal TREE play. Write `b[0] = 2` and `b[i+1] = 2^b[i]`. For every finite palette of size `n >= 3`, the first paper gives `TREE(n) = 4*b[h(n)-3] - 1` with `h(n) >= b[250]+3`. The numerical value of `h(3)` remains unknown. Independent human mathematical review is open.
+## What is compared
 
-## Run the arithmetic checks offline
+A play over a palette of q colours consists of finite, nonempty, rooted, unordered trees with coloured vertices. At turn i, starting at 1, a tree may have at most i vertices. No earlier tree may embed in a later one. An embedding is an injection preserving colours and all binary greatest common ancestors. The source root can move below the target root. The carrier is enumerated by a finite set, and only the ancestry relation enters the ordering. Compare [Friedman’s game](https://fomarchive.ugent.be/2006-March/010279.html) and [his embedding convention, p. 15](https://u.osu.edu/friedman.8/files/2014/01/CCRTalk1.121905-xkz4qf.pdf#page=15).
 
-With a recent Node.js installation, run this command from the repository root. It needs no third-party packages.
+The two targets in [Challenge.lean](Challenge.lean) are
 
-```sh
-node check-arithmetic.js
-```
+1. `FriedmanOrderBridge.existsUniqueLength` gives a unique attainable maximum length for every natural q, including zero. Its choice defines TREE(q).
+2. `ReviewCodex.strong` shows that for every natural n ≥ 3 there exists a natural w ≥ b(250) + 3 such that TREE(n) = 4 · b(w − 3) − 1, where b(0) = 2 and b(i + 1) = 2^b(i).
 
-The script recomputes the published 100-digit suffix, including the last 20 digits `94460301413731794943`. It verifies by trial division that 38,704,130,033 is prime and checks the two period chains in the second paper to establish exact multiplicity one in `4*b[i]+7` for `i >= 15`. This sufficient threshold comes from the chain lengths. Applying the output to TREE requires the mathematical identity and height bound above. The script does not evaluate TREE, run Lean, or verify the entire window of shifts.
+This restricts the arithmetic of the maximum of a controlled bad sequence. For example, its successor must be a power of two despite the absence of arithmetic restrictions of this kind in the rules. The comparison covers the two targets above. It does not compute w, compare the paper's characterization of w, certify a decimal suffix, or settle priority. For context see the [question about primality](https://mathoverflow.net/questions/510733/primality-of-the-operatornametree-function).
 
-## Get the original proof sources
+## How to inspect the proof
 
-```sh
-python3 fetch-archives.py
-```
+The two holes in the Challenge mark the targets for Comparator. [Solution.lean](Solution.lean) imports [ReviewCodex](ReviewCodex.lean), which supplies the proof through its imports. [FriedmanOrderBridge](FriedmanOrderBridge.lean) relates the ancestry and meet-table formulations. The arguments in [FiniteAbsorption](FiniteAbsorption.lean), [FiniteFunding](FiniteFunding.lean) and [FiniteTerminal](FiniteTerminal.lean) reduce the optimum to a one-colour endgame and prove the bound and identity. The earlier source hashes in ORIGINAL-SOURCES.sha256 describe the source before conversion to modules.
 
-This standard-library utility downloads exactly two ZIPs to `./archives`, with no extraction or execution. Use `--output PATH` to change the directory. The utility checks the SHA-256 digest of each file before saving and verifies existing files without overwriting them. It needs a filesystem supporting hard links. If a digest differs, retain the file for inspection and check the source before proceeding. Direct links are below.
+Use Lean 4.35.0 and the committed Mathlib lock. Build with `lake build Challenge Solution`. The comparison targets and three permitted axioms are in [comparator.json](comparator.json). A build alone does not establish that Comparator or Palomar accepts this port. The earlier Lean 4.19.0 checks concern the earlier sources.
 
-| Paper | Original files |
-| --- | --- |
-| [The Arithmetic Structure of Friedman's TREE Function](https://hexagonmath.org/2612.03285v1) · 17 December | [Lean and Python companion](https://tree-arithmetic-barstein.barstein.chatgpt.site/TREE-Lean.zip) · [LaTeX source](https://tree-arithmetic-barstein.barstein.chatgpt.site/TREE-LaTeX.zip) |
-| [A prime divisor of TREE(n) + 8 and 95 consecutive composites](https://hexagonmath.org/2612.04253v1) · 19 December | [Lean reproducibility package](https://tree-shifts-barstein.barstein.chatgpt.site/tree-shifts-lean-v1.zip) · [Hexagon source and certificates](https://hexagonmath.org/src/2612.04253v1/files) |
-
-The first SHA-256 below comes from the saved companion file. The second is printed on [page 7 of the second paper](https://hexagonmath.org/pdf/2612.04253v1#page=7).
-
-```text
-98c4356f588fc19410d8c2b7b73f00662cb8d592b4a86d3055f067ecbd73a8b1  TREE-Lean.zip
-4b397d187a84c26c8a477f563d66f0a4211304057acb335e14319ac83c30f540  tree-shifts-lean-v1.zip
-```
-
-## First paper · review the definition and proof
-
-Section 2 specifies a rooted, unordered tree game. An embedding may move the root. It must preserve colours and binary meets. The size budget is at most i vertices on turn i. Compare those rules with `FriedmanOrderBridge.Rooted`, `Emb`, `spectrum` and `maximumIff`. Section 9 and the companion's `claim-map.tsv` trace the argument to `TREEn.friedman` and the decimal statements.
-
-Extract the first companion into a fresh directory. From the directory containing `check.py`, use Python 3 and the pinned Lean 4.19.0 toolchain. Network access is needed for uncached dependencies.
-
-```sh
-python3 -B check.py
-unzip Uppercase-TREE-proof.zip
-cd Uppercase-TREE-1.0.0-rc1
-lake exe cache get
-lake build TreeResults
-lake env lean src/TreeResults.lean
-```
-
-The Python check verifies source hashes, matches 147 selected declarations to source ranges and recomputes the common suffix under the tower hypothesis. Lean separately checks the formal proof. After all build steps succeed, run `lake env lean controls/ChangedBoundary.lean`. This negative control should fail with the intended type mismatch at the changed suffix boundary. A missing dependency or import error is inconclusive.
-
-The original project lists Git snapshot `9ee5e48e06eb868be19577b70ce8b858c5b86f43` and SHA-256 `7a8d4ee88b2e283c991f480ce075fff0fd23c32e06f92b641927198b43bf142a` for the inner ZIP.
-
-## Second paper · inspect the divisors
-
-The second paper uses the first paper's tower characterization. Extract the second companion separately and follow its README for `AuditShifts.lean` and `EightFurther.lean`. In the separate Hexagon manuscript source, run `python3 -B check.py` in `anc/` to check the computational certificates.
-
-The paper reports compositeness for 197 of 201 shifts between −100 and +100 inclusive. The four unresolved offsets are −74, −64, −52 and +44. A search that fails to find a divisor gives no primality certificate. The extent of the numerical search, minimality of factors and historical priority require separate review.
-
-## Credit and licensing
-
-Geir Barstein ([ORCID](https://orcid.org/0009-0006-9673-0797)) directed the work. OpenAI Codex and Anthropic Claude developed the first paper's mathematical arguments and proof sources. Google Gemini reviewed earlier versions. The second paper credits Codex for the extended search, mathematical arguments and formalization. The Hexagon records give the full provenance of each preprint.
-
-This repository's guide and standalone utilities were prepared with AI and are distributed under the [MIT license](LICENSE). The two linked preprints are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The first paper's original Lean and Python sources are licensed under Apache 2.0. The external packages and their dependencies retain their own terms. Please cite the two versioned Hexagon records for the mathematical claims.
+Geir Barstein posed the question and directed the project. Codex and Claude developed the mathematics and proofs, with shared compiler and endgame arguments. Gemini reviewed earlier work. Codex prepared this port. Independent human assessment remains open. The files in this branch are licensed under Apache-2.0.

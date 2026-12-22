@@ -1,0 +1,51 @@
+version: "v0.4"
+project:
+  name: A power-tower identity for Friedman's finite-colour TREE function
+  description: >-
+    Under injective colour- and meet-preserving embeddings with mobile root and a one-based vertex bound, the unrestricted length has a unique attained maximum. For every finite palette n at least three, the maximum has the form 4 times b(w-3) minus 1 for some w at least b(250)+3, with b(0)=2 and b(i+1)=2^b(i). The value of w for three colours remains unknown.
+  authors: ["Geir Barstein"]
+  responsible_maintainers: ["Geir Barstein"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.LO]
+  msc2020: ["05C05", "03D20"]
+sources:
+  - title: The Arithmetic Structure of Friedman's TREE Function
+    type: paper
+    authors: ["Geir Barstein"]
+    location: https://hexagonmath.org/2612.03285v1
+    relationship: formalizes
+    note: The selected theorems cover attained maximality and the existential tower identity in Theorem 1.1. The project used two formal routes with shared dependencies. This comparison includes one of them.
+  - title: 273. Sigma01/optimal/size
+    authors: ["Harvey M. Friedman"]
+    type: web discussion
+    relationship: background
+    location: https://fomarchive.ugent.be/2006-March/010279.html
+related_formalizations:
+  - id: https://tree-arithmetic-barstein.barstein.chatgpt.site/TREE-Lean.zip
+    title: TREE arithmetic, Lean 4.19.0
+    location: https://tree-arithmetic-barstein.barstein.chatgpt.site/TREE-Lean.zip
+    relationship: adapts
+    note: This development ports the existing proof to the Lean module system.
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex", "Anthropic Claude", "Google Gemini"]
+      framework: Local research laboratory
+      tool_setup: Lean proof development and review using archived proof exports
+  notes: Geir Barstein directed the research. Codex and Claude developed proofs sharing a compiler template and the one-colour endgame. Gemini audited earlier work. Codex prepared this port and its submission material.
+review:
+  status: agent-reviewed
+  notes: The earlier Lean 4.19 release has kernel receipts. The selected comparison on 4.35 is for Palomar to check. Independent human mathematical review remains open.
+fidelity:
+  divergences: The selected statements cover uniqueness of the attained maximum and the existential tower formula with its bound. The decimal conclusions and uniqueness of the funded clock are outside these selected roots.
+alignment:
+  statements:
+    - lean: FriedmanOrderBridge.existsUniqueLength
+      module: FriedmanOrderBridge
+      source: README.md
+      status: formalized
+    - lean: ReviewCodex.strong
+      module: ReviewCodex
+      source: README.md
+      status: formalized

@@ -1,0 +1,24 @@
+name: Lean port
+on:
+  push:
+    branches: [palomar]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+      - name: Get cache for imported Mathlib modules
+        run: lake exe cache get Mathlib.Data.Finset.Sort Mathlib.Combinatorics.SetFamily.KruskalKatona
+      - name: Compile both sides
+        run: lake build Challenge Solution

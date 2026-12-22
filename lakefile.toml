@@ -1,0 +1,15 @@
+name = "FiniteTree"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+globs = ["AddressRealization", "AdjacentShift", "AllTreeArithmetic", "BarCoordinates", "BarShadow", "BarShifting", "BinaryBudget", "BinaryClassification", "BinaryCompiler", "BinaryFunding", "BinaryNative", "BinarySpine", "BinaryTags", "ChartBranches", "ChartCore", "ColourOpening", "ColourOrder", "ColourReserve", "ColourWarmup", "CombBudget", "CombChart", "CombCompress", "CombEarly", "CombExchange", "CombFrontier", "CombLate", "CombLevels", "CombReplay", "CombReserve", "CompilerCore", "CompilerMarkers", "Consequences", "ControlledTriple", "CoordinateCompression", "DecimalReduction", "DecimalSuffix", "DeleteIndex", "DoubleMarks", "DoubleMarksParameters", "DoubleMarksWitness", "DynamicLex", "Exchange", "FamilyAssignments", "FamilyBudget", "FamilyClassify", "FamilyCode", "FamilyNative", "FamilyReflection", "FinalCover", "FinalExchange", "FinalLines", "FinalReserve", "FiniteAbsorption", "FiniteCut", "FiniteFunding", "FiniteTerminal", "FiniteWarmup", "FourLex", "FourShadow", "FramePrune", "FramePruneMixed", "FramePruneNative", "FriedmanOrderBridge", "Funding", "FundingOpening", "FundingPaths", "FundingShapes", "FundingTail", "GlobalColour", "GlobalComb", "GlobalDimension", "GlobalExchange", "Graft", "GreedyClock", "Higman", "Kruskal", "LexDegree", "MarkedAnnotation", "MarkedComparison", "MarkedConflict", "MarkedFrame", "MarkedLocations", "MarkedPicking", "MarkedPruning", "MarkedReflection", "MarkedSelection", "MarkedShape", "MarkedSpines", "MarkedWeights", "MarkerRank", "MinimalBad", "MonomialShadow", "NativeAddresses", "NativeBranches", "NativeChartBounds", "NativeChartExtraction", "NativeChartLabels", "NativeChartOrder", "NativeChartTheorem", "NativeCharts", "NativeChildren", "NativeComb", "NativeEndgame", "NativeGraft", "NativeKruskal", "NativeMatching", "NativeSheets", "OneFork", "OpeningEquivalence", "OrdinaryQuadrant", "OuterAbsorption", "OuterCharts", "OuterHistory", "OuterReserve", "OuterReserveBudget", "OuterReserveIdeal", "OuterReserveObstruction", "OuterReserveSaturation", "PairAssignments", "PairBudget", "PairClassify", "PairCode", "PairContainers", "PairNative", "PairReflection", "PairTags", "ReviewCodex", "SheetBudget", "SmallTreeCalibration", "Solution", "SortedFans", "SortedSupply", "StableCompression", "StandardMaximum", "TerminalAssembly", "TowerResidues", "TreeOrder", "UnrestrictedDecimal", "proofs.Basic"]
